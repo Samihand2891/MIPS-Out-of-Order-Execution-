@@ -1,0 +1,1062 @@
+Analysis & Synthesis report for MIPSpipeline
+Sat Nov 21 15:31:05 2026
+Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. Analysis & Synthesis DSP Block Usage Summary
+ 10. Registers Removed During Synthesis
+ 11. Removed Registers Triggering Further Register Optimizations
+ 12. General Register Statistics
+ 13. Registers Packed Into Inferred Megafunctions
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Source assignments for regfile:registers|altsyncram:rf_rtl_0|altsyncram_dgh1:auto_generated
+ 16. Source assignments for regfile:registers|altsyncram:rf_rtl_1|altsyncram_dgh1:auto_generated
+ 17. Source assignments for MEM_SYNC:data_memory|altsyncram:RAM_rtl_0|altsyncram_41d1:auto_generated
+ 18. Parameter Settings for User Entity Instance: MEM_ASYNC:instruction_memory
+ 19. Parameter Settings for User Entity Instance: mux2:alu_operand_mux
+ 20. Parameter Settings for User Entity Instance: ALU:execute_alu|multiplier:mul1
+ 21. Parameter Settings for User Entity Instance: mux2:destination_mux
+ 22. Parameter Settings for User Entity Instance: MEM_SYNC:data_memory
+ 23. Parameter Settings for User Entity Instance: mux2:writeback_mux
+ 24. Parameter Settings for Inferred Entity Instance: regfile:registers|altsyncram:rf_rtl_0
+ 25. Parameter Settings for Inferred Entity Instance: regfile:registers|altsyncram:rf_rtl_1
+ 26. Parameter Settings for Inferred Entity Instance: MEM_SYNC:data_memory|altsyncram:RAM_rtl_0
+ 27. Parameter Settings for Inferred Entity Instance: ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0
+ 28. altsyncram Parameter Settings by Entity Instance
+ 29. lpm_mult Parameter Settings by Entity Instance
+ 30. Port Connectivity Checks: "mem_wb_reg:mem_wb_register"
+ 31. Port Connectivity Checks: "IF_ID_reg:if_id_register"
+ 32. Port Connectivity Checks: "MEM_ASYNC:instruction_memory"
+ 33. Post-Synthesis Netlist Statistics for Top Partition
+ 34. Elapsed Time Per Partition
+ 35. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Sat Nov 21 15:31:05 2026       ;
+; Quartus Prime Version              ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
+; Revision Name                      ; MIPSpipeline                                ;
+; Top-level Entity Name              ; MIPS                                        ;
+; Family                             ; MAX 10                                      ;
+; Total logic elements               ; 842                                         ;
+;     Total combinational functions  ; 800                                         ;
+;     Dedicated logic registers      ; 257                                         ;
+; Total registers                    ; 257                                         ;
+; Total pins                         ; 52                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 10,240                                      ;
+; Embedded Multiplier 9-bit elements ; 6                                           ;
+; Total PLLs                         ; 0                                           ;
+; UFM blocks                         ; 0                                           ;
+; ADC blocks                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES   ;                    ;
+; Top-level entity name                                            ; MIPS               ; MIPSpipeline       ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
++----------------------------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                          ;
++------------------------------------------------+-----------------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path               ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                                                               ; Library ;
++------------------------------------------------+-----------------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------+---------+
+; MIPS_Pipeline/MIPS.v                           ; yes             ; User Verilog HDL File                                 ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v                           ;         ;
+; Alu_controller.v                               ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Alu_controller.v                 ;         ;
+; MEM_ASYNC.v                                    ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v                      ;         ;
+; Controller.v                                   ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Controller.v                     ;         ;
+; MEM_SYNC.v                                     ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_SYNC.v                       ;         ;
+; IF_ID_reg.v                                    ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/IF_ID_reg.v                      ;         ;
+; ID_EX_reg.v                                    ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/ID_EX_reg.v                      ;         ;
+; Ex_mem_reg.v                                   ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Ex_mem_reg.v                     ;         ;
+; mem_wb_reg.v                                   ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/mem_wb_reg.v                     ;         ;
+; pc_reg.v                                       ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/pc_reg.v                         ;         ;
+; PC_adder.v                                     ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/PC_adder.v                       ;         ;
+; shiftleft2.v                                   ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/shiftleft2.v                     ;         ;
+; regfile.v                                      ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/regfile.v                        ;         ;
+; mux2.v                                         ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/mux2.v                           ;         ;
+; signext16.v                                    ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/signext16.v                      ;         ;
+; ALU.v                                          ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/ALU.v                            ;         ;
+; multiplier.v                                   ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/multiplier.v                     ;         ;
+; Seven_Seg_Decoder.v                            ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Seven_Seg_Decoder.v              ;         ;
+; Hazard_unit.v                                  ; yes             ; Auto-Found Verilog HDL File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Hazard_unit.v                    ;         ;
+; meminstr.dat                                   ; yes             ; Auto-Found Unspecified File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/meminstr.dat                     ;         ;
+; memdata.dat                                    ; yes             ; Auto-Found Unspecified File                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/memdata.dat                      ;         ;
+; altsyncram.tdf                                 ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf                                                      ;         ;
+; stratix_ram_block.inc                          ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratix_ram_block.inc                                               ;         ;
+; lpm_mux.inc                                    ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_mux.inc                                                         ;         ;
+; lpm_decode.inc                                 ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_decode.inc                                                      ;         ;
+; aglobal181.inc                                 ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/aglobal181.inc                                                      ;         ;
+; a_rdenreg.inc                                  ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_rdenreg.inc                                                       ;         ;
+; altrom.inc                                     ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altrom.inc                                                          ;         ;
+; altram.inc                                     ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altram.inc                                                          ;         ;
+; altdpram.inc                                   ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altdpram.inc                                                        ;         ;
+; db/altsyncram_dgh1.tdf                         ; yes             ; Auto-Generated Megafunction                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/altsyncram_dgh1.tdf                         ;         ;
+; db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif  ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif  ;         ;
+; db/altsyncram_41d1.tdf                         ; yes             ; Auto-Generated Megafunction                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/altsyncram_41d1.tdf                         ;         ;
+; db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif ;         ;
+; lpm_mult.tdf                                   ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_mult.tdf                                                        ;         ;
+; lpm_add_sub.inc                                ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_add_sub.inc                                                     ;         ;
+; multcore.inc                                   ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/multcore.inc                                                        ;         ;
+; bypassff.inc                                   ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/bypassff.inc                                                        ;         ;
+; altshift.inc                                   ; yes             ; Megafunction                                          ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altshift.inc                                                        ;         ;
+; db/mult_tns.tdf                                ; yes             ; Auto-Generated Megafunction                           ; C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/mult_tns.tdf                                ;         ;
++------------------------------------------------+-----------------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 842       ;
+;                                             ;           ;
+; Total combinational functions               ; 800       ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 518       ;
+;     -- 3 input functions                    ; 252       ;
+;     -- <=2 input functions                  ; 30        ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 706       ;
+;     -- arithmetic mode                      ; 94        ;
+;                                             ;           ;
+; Total registers                             ; 257       ;
+;     -- Dedicated logic registers            ; 257       ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 52        ;
+; Total memory bits                           ; 10240     ;
+;                                             ;           ;
+; Embedded Multiplier 9-bit elements          ; 6         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 353       ;
+; Total fan-out                               ; 4855      ;
+; Average fan-out                             ; 3.84      ;
++---------------------------------------------+-----------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                    ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------+-----------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                            ; Entity Name           ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------+-----------------------+--------------+
+; |MIPS                                     ; 800 (227)           ; 257 (0)                   ; 10240       ; 0          ; 6            ; 0       ; 3         ; 52   ; 0            ; 0          ; |MIPS                                                                          ; MIPS                  ; work         ;
+;    |ALU:execute_alu|                      ; 240 (212)           ; 0 (0)                     ; 0           ; 0          ; 6            ; 0       ; 3         ; 0    ; 0            ; 0          ; |MIPS|ALU:execute_alu                                                          ; ALU                   ; work         ;
+;       |multiplier:mul1|                   ; 28 (0)              ; 0 (0)                     ; 0           ; 0          ; 6            ; 0       ; 3         ; 0    ; 0            ; 0          ; |MIPS|ALU:execute_alu|multiplier:mul1                                          ; multiplier            ; work         ;
+;          |lpm_mult:Mult0|                 ; 28 (0)              ; 0 (0)                     ; 0           ; 0          ; 6            ; 0       ; 3         ; 0    ; 0            ; 0          ; |MIPS|ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0                           ; lpm_mult              ; work         ;
+;             |mult_tns:auto_generated|     ; 28 (28)             ; 0 (0)                     ; 0           ; 0          ; 6            ; 0       ; 3         ; 0    ; 0            ; 0          ; |MIPS|ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0|mult_tns:auto_generated   ; mult_tns              ; work         ;
+;    |Ex_mem_reg:ex_mem_register|           ; 2 (2)               ; 72 (72)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|Ex_mem_reg:ex_mem_register                                               ; Ex_mem_reg            ; work         ;
+;    |IF_ID_reg:if_id_register|             ; 37 (37)             ; 26 (26)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|IF_ID_reg:if_id_register                                                 ; IF_ID_reg             ; work         ;
+;    |MEM_ASYNC:instruction_memory|         ; 16 (16)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|MEM_ASYNC:instruction_memory                                             ; MEM_ASYNC             ; work         ;
+;    |MEM_SYNC:data_memory|                 ; 8 (8)               ; 0 (0)                     ; 8192        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|MEM_SYNC:data_memory                                                     ; MEM_SYNC              ; work         ;
+;       |altsyncram:RAM_rtl_0|              ; 0 (0)               ; 0 (0)                     ; 8192        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|MEM_SYNC:data_memory|altsyncram:RAM_rtl_0                                ; altsyncram            ; work         ;
+;          |altsyncram_41d1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 8192        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|MEM_SYNC:data_memory|altsyncram:RAM_rtl_0|altsyncram_41d1:auto_generated ; altsyncram_41d1       ; work         ;
+;    |M_ID_EX_REG:id_ex_register|           ; 92 (92)             ; 89 (89)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|M_ID_EX_REG:id_ex_register                                               ; M_ID_EX_REG           ; work         ;
+;    |alu_controller:alu_decode|            ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|alu_controller:alu_decode                                                ; alu_controller        ; work         ;
+;    |controller:main_controller|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|controller:main_controller                                               ; controller            ; work         ;
+;    |hazard_unit:hazards|                  ; 42 (42)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|hazard_unit:hazards                                                      ; hazard_unit           ; work         ;
+;    |mem_wb_reg:mem_wb_register|           ; 0 (0)               ; 39 (39)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|mem_wb_reg:mem_wb_register                                               ; mem_wb_reg            ; work         ;
+;    |mux2:alu_operand_mux|                 ; 39 (39)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|mux2:alu_operand_mux                                                     ; mux2                  ; work         ;
+;    |mux2:destination_mux|                 ; 5 (5)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|mux2:destination_mux                                                     ; mux2                  ; work         ;
+;    |mux2:writeback_mux|                   ; 32 (32)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|mux2:writeback_mux                                                       ; mux2                  ; work         ;
+;    |pc_reg:pc_register|                   ; 8 (8)               ; 7 (7)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|pc_reg:pc_register                                                       ; pc_reg                ; work         ;
+;    |regfile:registers|                    ; 48 (6)              ; 24 (24)                   ; 2048        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers                                                        ; regfile               ; work         ;
+;       |Seven_Segment_Decoder:display_0|   ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|Seven_Segment_Decoder:display_0                        ; Seven_Segment_Decoder ; work         ;
+;       |Seven_Segment_Decoder:display_1|   ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|Seven_Segment_Decoder:display_1                        ; Seven_Segment_Decoder ; work         ;
+;       |Seven_Segment_Decoder:display_2|   ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|Seven_Segment_Decoder:display_2                        ; Seven_Segment_Decoder ; work         ;
+;       |Seven_Segment_Decoder:display_3|   ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|Seven_Segment_Decoder:display_3                        ; Seven_Segment_Decoder ; work         ;
+;       |Seven_Segment_Decoder:display_4|   ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|Seven_Segment_Decoder:display_4                        ; Seven_Segment_Decoder ; work         ;
+;       |Seven_Segment_Decoder:display_5|   ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|Seven_Segment_Decoder:display_5                        ; Seven_Segment_Decoder ; work         ;
+;       |altsyncram:rf_rtl_0|               ; 0 (0)               ; 0 (0)                     ; 1024        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|altsyncram:rf_rtl_0                                    ; altsyncram            ; work         ;
+;          |altsyncram_dgh1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1024        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|altsyncram:rf_rtl_0|altsyncram_dgh1:auto_generated     ; altsyncram_dgh1       ; work         ;
+;       |altsyncram:rf_rtl_1|               ; 0 (0)               ; 0 (0)                     ; 1024        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|altsyncram:rf_rtl_1                                    ; altsyncram            ; work         ;
+;          |altsyncram_dgh1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1024        ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |MIPS|regfile:registers|altsyncram:rf_rtl_1|altsyncram_dgh1:auto_generated     ; altsyncram_dgh1       ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------+-----------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                  ;
++-------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------------------------------------------------+
+; Name                                                                                ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF                                            ;
++-------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------------------------------------------------+
+; MEM_SYNC:data_memory|altsyncram:RAM_rtl_0|altsyncram_41d1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port      ; 256          ; 32           ; --           ; --           ; 8192 ; db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif ;
+; regfile:registers|altsyncram:rf_rtl_0|altsyncram_dgh1:auto_generated|ALTSYNCRAM     ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif  ;
+; regfile:registers|altsyncram:rf_rtl_1|altsyncram_dgh1:auto_generated|ALTSYNCRAM     ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif  ;
++-------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 0           ;
+; Simple Multipliers (18-bit)           ; 3           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 6           ;
+; Signed Embedded Multipliers           ; 0           ;
+; Unsigned Embedded Multipliers         ; 3           ;
+; Mixed Sign Embedded Multipliers       ; 0           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
++---------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                      ;
++------------------------------------------------------+--------------------------------------------------+
+; Register name                                        ; Reason for Removal                               ;
++------------------------------------------------------+--------------------------------------------------+
+; IF_ID_reg:if_id_register|pcplus4d[8..31]             ; Lost fanout                                      ;
+; pc_reg:pc_register|q[1]                              ; Merged with pc_reg:pc_register|q[0]              ;
+; IF_ID_reg:if_id_register|pcplus4d[1]                 ; Merged with IF_ID_reg:if_id_register|pcplus4d[0] ;
+; M_ID_EX_REG:id_ex_register|signimmE[15..31]          ; Merged with M_ID_EX_REG:id_ex_register|rdE[4]    ;
+; M_ID_EX_REG:id_ex_register|signimmE[14]              ; Merged with M_ID_EX_REG:id_ex_register|rdE[3]    ;
+; M_ID_EX_REG:id_ex_register|signimmE[13]              ; Merged with M_ID_EX_REG:id_ex_register|rdE[2]    ;
+; M_ID_EX_REG:id_ex_register|signimmE[12]              ; Merged with M_ID_EX_REG:id_ex_register|rdE[1]    ;
+; M_ID_EX_REG:id_ex_register|signimmE[11]              ; Merged with M_ID_EX_REG:id_ex_register|rdE[0]    ;
+; IF_ID_reg:if_id_register|instrD[4,6..10,12,18,23,30] ; Stuck at GND due to stuck port data_in           ;
+; M_ID_EX_REG:id_ex_register|rtE[2]                    ; Stuck at GND due to stuck port data_in           ;
+; M_ID_EX_REG:id_ex_register|rdE[1]                    ; Stuck at GND due to stuck port data_in           ;
+; M_ID_EX_REG:id_ex_register|rsE[2]                    ; Stuck at GND due to stuck port data_in           ;
+; M_ID_EX_REG:id_ex_register|signimmE[4,6..10]         ; Stuck at GND due to stuck port data_in           ;
+; IF_ID_reg:if_id_register|instrD[27,31]               ; Merged with IF_ID_reg:if_id_register|instrD[26]  ;
+; IF_ID_reg:if_id_register|instrD[2]                   ; Merged with IF_ID_reg:if_id_register|instrD[28]  ;
+; Total Number of Removed Registers = 69               ;                                                  ;
++------------------------------------------------------+--------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                               ;
++-------------------------------------+---------------------------+-----------------------------------------+
+; Register name                       ; Reason for Removal        ; Registers Removed due to This Register  ;
++-------------------------------------+---------------------------+-----------------------------------------+
+; IF_ID_reg:if_id_register|instrD[23] ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|rsE[2]       ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[18] ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|rtE[2]       ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[4]  ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|signimmE[4]  ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[12] ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|rdE[1]       ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[6]  ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|signimmE[6]  ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[7]  ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|signimmE[7]  ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[8]  ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|signimmE[8]  ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[9]  ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|signimmE[9]  ;
+;                                     ; due to stuck port data_in ;                                         ;
+; IF_ID_reg:if_id_register|instrD[10] ; Stuck at GND              ; M_ID_EX_REG:id_ex_register|signimmE[10] ;
+;                                     ; due to stuck port data_in ;                                         ;
++-------------------------------------+---------------------------+-----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 257   ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 6     ;
+; Number of registers using Asynchronous Clear ; 7     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 48    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions                                        ;
++---------------------------------------------+--------------------------------+------+
+; Register Name                               ; Megafunction                   ; Type ;
++---------------------------------------------+--------------------------------+------+
+; mem_wb_reg:mem_wb_register|readdataW[0..31] ; MEM_SYNC:data_memory|RAM_rtl_0 ; RAM  ;
++---------------------------------------------+--------------------------------+------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
+; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |MIPS|pc_reg:pc_register|q[7]                   ;
+; 3:1                ; 21 bits   ; 42 LEs        ; 21 LEs               ; 21 LEs                 ; Yes        ; |MIPS|IF_ID_reg:if_id_register|pcplus4d[7]      ;
+; 8:1                ; 31 bits   ; 155 LEs       ; 93 LEs               ; 62 LEs                 ; Yes        ; |MIPS|Ex_mem_reg:ex_mem_register|aluoutM[7]     ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |MIPS|M_ID_EX_REG:id_ex_register|alucontrolE[2] ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |MIPS|IF_ID_reg:if_id_register|instrD           ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |MIPS|writedataEfwd[1]                          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |MIPS|srcaEfwd[1]                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Source assignments for regfile:registers|altsyncram:rf_rtl_0|altsyncram_dgh1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------+
+; Assignment                      ; Value              ; From ; To                            ;
++---------------------------------+--------------------+------+-------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                             ;
++---------------------------------+--------------------+------+-------------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Source assignments for regfile:registers|altsyncram:rf_rtl_1|altsyncram_dgh1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------+
+; Assignment                      ; Value              ; From ; To                            ;
++---------------------------------+--------------------+------+-------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                             ;
++---------------------------------+--------------------+------+-------------------------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; Source assignments for MEM_SYNC:data_memory|altsyncram:RAM_rtl_0|altsyncram_41d1:auto_generated ;
++---------------------------------+--------------------+------+-----------------------------------+
+; Assignment                      ; Value              ; From ; To                                ;
++---------------------------------+--------------------+------+-----------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                 ;
++---------------------------------+--------------------+------+-----------------------------------+
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: MEM_ASYNC:instruction_memory ;
++----------------+-------+--------------------------------------------------+
+; Parameter Name ; Value ; Type                                             ;
++----------------+-------+--------------------------------------------------+
+; RAM_SIZE       ; 256   ; Signed Integer                                   ;
++----------------+-------+--------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux2:alu_operand_mux ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ALU:execute_alu|multiplier:mul1 ;
++----------------+-------+-----------------------------------------------------+
+; Parameter Name ; Value ; Type                                                ;
++----------------+-------+-----------------------------------------------------+
+; N              ; 32    ; Signed Integer                                      ;
++----------------+-------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux2:destination_mux ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; WIDTH          ; 5     ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: MEM_SYNC:data_memory ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; RAM_SIZE       ; 256   ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux2:writeback_mux ;
++----------------+-------+----------------------------------------+
+; Parameter Name ; Value ; Type                                   ;
++----------------+-------+----------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                         ;
++----------------+-------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: regfile:registers|altsyncram:rf_rtl_0              ;
++------------------------------------+-----------------------------------------------+----------------+
+; Parameter Name                     ; Value                                         ; Type           ;
++------------------------------------+-----------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                             ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                            ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                           ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                            ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                           ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                             ; Untyped        ;
+; OPERATION_MODE                     ; DUAL_PORT                                     ; Untyped        ;
+; WIDTH_A                            ; 32                                            ; Untyped        ;
+; WIDTHAD_A                          ; 5                                             ; Untyped        ;
+; NUMWORDS_A                         ; 32                                            ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                  ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                          ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                          ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                          ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                          ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                          ; Untyped        ;
+; WIDTH_B                            ; 32                                            ; Untyped        ;
+; WIDTHAD_B                          ; 5                                             ; Untyped        ;
+; NUMWORDS_B                         ; 32                                            ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                        ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                        ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                        ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK1                                        ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                  ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                        ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                          ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                          ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                          ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                          ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                          ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                          ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                             ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                             ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; AUTO                                          ; Untyped        ;
+; BYTE_SIZE                          ; 8                                             ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                     ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                          ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                          ; Untyped        ;
+; INIT_FILE                          ; db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                        ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                             ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                               ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                               ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                         ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                         ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                             ; Untyped        ;
+; DEVICE_FAMILY                      ; MAX 10                                        ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_dgh1                               ; Untyped        ;
++------------------------------------+-----------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: regfile:registers|altsyncram:rf_rtl_1              ;
++------------------------------------+-----------------------------------------------+----------------+
+; Parameter Name                     ; Value                                         ; Type           ;
++------------------------------------+-----------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                             ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                            ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                           ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                            ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                           ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                             ; Untyped        ;
+; OPERATION_MODE                     ; DUAL_PORT                                     ; Untyped        ;
+; WIDTH_A                            ; 32                                            ; Untyped        ;
+; WIDTHAD_A                          ; 5                                             ; Untyped        ;
+; NUMWORDS_A                         ; 32                                            ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                  ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                          ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                          ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                          ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                          ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                          ; Untyped        ;
+; WIDTH_B                            ; 32                                            ; Untyped        ;
+; WIDTHAD_B                          ; 5                                             ; Untyped        ;
+; NUMWORDS_B                         ; 32                                            ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                        ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                        ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                        ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK1                                        ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                  ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                        ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                          ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                          ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                          ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                          ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                          ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                          ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                             ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                             ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; AUTO                                          ; Untyped        ;
+; BYTE_SIZE                          ; 8                                             ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                     ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                          ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                          ; Untyped        ;
+; INIT_FILE                          ; db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                        ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                             ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                        ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                               ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                               ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                         ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                         ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                             ; Untyped        ;
+; DEVICE_FAMILY                      ; MAX 10                                        ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_dgh1                               ; Untyped        ;
++------------------------------------+-----------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: MEM_SYNC:data_memory|altsyncram:RAM_rtl_0           ;
++------------------------------------+------------------------------------------------+----------------+
+; Parameter Name                     ; Value                                          ; Type           ;
++------------------------------------+------------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                              ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                             ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                            ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                             ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                            ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                              ; Untyped        ;
+; OPERATION_MODE                     ; SINGLE_PORT                                    ; Untyped        ;
+; WIDTH_A                            ; 32                                             ; Untyped        ;
+; WIDTHAD_A                          ; 8                                              ; Untyped        ;
+; NUMWORDS_A                         ; 256                                            ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                   ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                           ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                           ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                           ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                           ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                           ; Untyped        ;
+; WIDTH_B                            ; 1                                              ; Untyped        ;
+; WIDTHAD_B                          ; 1                                              ; Untyped        ;
+; NUMWORDS_B                         ; 1                                              ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                         ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                         ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                         ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK1                                         ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                   ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                         ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                           ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                           ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                           ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                           ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                           ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                           ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                              ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                              ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; AUTO                                           ; Untyped        ;
+; BYTE_SIZE                          ; 8                                              ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                      ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; OLD_DATA                                       ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                           ; Untyped        ;
+; INIT_FILE                          ; db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                         ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                              ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                          ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                          ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                              ; Untyped        ;
+; DEVICE_FAMILY                      ; MAX 10                                         ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_41d1                                ; Untyped        ;
++------------------------------------+------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0 ;
++------------------------------------------------+----------+-------------------------------------+
+; Parameter Name                                 ; Value    ; Type                                ;
++------------------------------------------------+----------+-------------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON       ; AUTO_CARRY                          ;
+; IGNORE_CARRY_BUFFERS                           ; OFF      ; IGNORE_CARRY                        ;
+; AUTO_CASCADE_CHAINS                            ; ON       ; AUTO_CASCADE                        ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF      ; IGNORE_CASCADE                      ;
+; LPM_WIDTHA                                     ; 32       ; Untyped                             ;
+; LPM_WIDTHB                                     ; 32       ; Untyped                             ;
+; LPM_WIDTHP                                     ; 64       ; Untyped                             ;
+; LPM_WIDTHR                                     ; 64       ; Untyped                             ;
+; LPM_WIDTHS                                     ; 1        ; Untyped                             ;
+; LPM_REPRESENTATION                             ; UNSIGNED ; Untyped                             ;
+; LPM_PIPELINE                                   ; 0        ; Untyped                             ;
+; LATENCY                                        ; 0        ; Untyped                             ;
+; INPUT_A_IS_CONSTANT                            ; NO       ; Untyped                             ;
+; INPUT_B_IS_CONSTANT                            ; NO       ; Untyped                             ;
+; USE_EAB                                        ; OFF      ; Untyped                             ;
+; MAXIMIZE_SPEED                                 ; 5        ; Untyped                             ;
+; DEVICE_FAMILY                                  ; MAX 10   ; Untyped                             ;
+; CARRY_CHAIN                                    ; MANUAL   ; Untyped                             ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT      ; TECH_MAPPER_APEX20K                 ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO     ; Untyped                             ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0        ; Untyped                             ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0        ; Untyped                             ;
+; CBXI_PARAMETER                                 ; mult_tns ; Untyped                             ;
+; INPUT_A_FIXED_VALUE                            ; Bx       ; Untyped                             ;
+; INPUT_B_FIXED_VALUE                            ; Bx       ; Untyped                             ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF      ; Untyped                             ;
++------------------------------------------------+----------+-------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                      ;
++-------------------------------------------+-------------------------------------------+
+; Name                                      ; Value                                     ;
++-------------------------------------------+-------------------------------------------+
+; Number of entity instances                ; 3                                         ;
+; Entity Instance                           ; regfile:registers|altsyncram:rf_rtl_0     ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                 ;
+;     -- WIDTH_A                            ; 32                                        ;
+;     -- NUMWORDS_A                         ; 32                                        ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                              ;
+;     -- WIDTH_B                            ; 32                                        ;
+;     -- NUMWORDS_B                         ; 32                                        ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                    ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                              ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                      ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                 ;
+; Entity Instance                           ; regfile:registers|altsyncram:rf_rtl_1     ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                 ;
+;     -- WIDTH_A                            ; 32                                        ;
+;     -- NUMWORDS_A                         ; 32                                        ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                              ;
+;     -- WIDTH_B                            ; 32                                        ;
+;     -- NUMWORDS_B                         ; 32                                        ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                    ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                              ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                      ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                 ;
+; Entity Instance                           ; MEM_SYNC:data_memory|altsyncram:RAM_rtl_0 ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                               ;
+;     -- WIDTH_A                            ; 32                                        ;
+;     -- NUMWORDS_A                         ; 256                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                              ;
+;     -- WIDTH_B                            ; 1                                         ;
+;     -- NUMWORDS_B                         ; 1                                         ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                    ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                              ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                      ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                 ;
++-------------------------------------------+-------------------------------------------+
+
+
++----------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                         ;
++---------------------------------------+------------------------------------------------+
+; Name                                  ; Value                                          ;
++---------------------------------------+------------------------------------------------+
+; Number of entity instances            ; 1                                              ;
+; Entity Instance                       ; ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 32                                             ;
+;     -- LPM_WIDTHB                     ; 32                                             ;
+;     -- LPM_WIDTHP                     ; 64                                             ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                                       ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                             ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                             ;
+;     -- USE_EAB                        ; OFF                                            ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                           ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                             ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                             ;
++---------------------------------------+------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mem_wb_reg:mem_wb_register"                                                           ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; instrW ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; Port Connectivity Checks: "IF_ID_reg:if_id_register" ;
++----------------+-------+----------+------------------+
+; Port           ; Type  ; Severity ; Details          ;
++----------------+-------+----------+------------------+
+; pcplus4[31..8] ; Input ; Info     ; Stuck at GND     ;
++----------------+-------+----------+------------------+
+
+
++----------------------------------------------------------+
+; Port Connectivity Checks: "MEM_ASYNC:instruction_memory" ;
++------------+-------+----------+--------------------------+
+; Port       ; Type  ; Severity ; Details                  ;
++------------+-------+----------+--------------------------+
+; addr[7..6] ; Input ; Info     ; Stuck at GND             ;
++------------+-------+----------+--------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 52                          ;
+; cycloneiii_ff         ; 257                         ;
+;     CLR               ; 1                           ;
+;     ENA               ; 42                          ;
+;     ENA CLR SLD       ; 6                           ;
+;     plain             ; 208                         ;
+; cycloneiii_lcell_comb ; 806                         ;
+;     arith             ; 94                          ;
+;         2 data inputs ; 2                           ;
+;         3 data inputs ; 92                          ;
+;     normal            ; 712                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 7                           ;
+;         2 data inputs ; 26                          ;
+;         3 data inputs ; 160                         ;
+;         4 data inputs ; 518                         ;
+; cycloneiii_mac_mult   ; 3                           ;
+; cycloneiii_mac_out    ; 3                           ;
+; cycloneiii_ram_block  ; 96                          ;
+;                       ;                             ;
+; Max LUT depth         ; 12.20                       ;
+; Average LUT depth     ; 6.97                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+    Info: Copyright (C) 2018  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Sat Nov 21 15:30:51 2026
+Info: Command: quartus_map MIPSpipeline --write_settings_files=off
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 20 design units, including 20 entities, in source file mips_pipeline/mips.v
+    Info (12023): Found entity 1: alu_controller File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Alu_controller.v Line: 1
+    Info (12023): Found entity 2: MEM_ASYNC File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v Line: 1
+    Info (12023): Found entity 3: controller File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Controller.v Line: 1
+    Info (12023): Found entity 4: MEM_SYNC File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_SYNC.v Line: 1
+    Info (12023): Found entity 5: IF_ID_reg File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/IF_ID_reg.v Line: 1
+    Info (12023): Found entity 6: M_ID_EX_REG File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/ID_EX_reg.v Line: 1
+    Info (12023): Found entity 7: Ex_mem_reg File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Ex_mem_reg.v Line: 1
+    Info (12023): Found entity 8: mem_wb_reg File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/mem_wb_reg.v Line: 1
+    Info (12023): Found entity 9: pc_reg File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/pc_reg.v Line: 1
+    Info (12023): Found entity 10: PC_adder File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/PC_adder.v Line: 1
+    Info (12023): Found entity 11: shiftleft2 File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/shiftleft2.v Line: 1
+    Info (12023): Found entity 12: regfile File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/regfile.v Line: 2
+    Info (12023): Found entity 13: mux2 File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/mux2.v Line: 1
+    Info (12023): Found entity 14: signext16 File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/signext16.v Line: 1
+    Info (12023): Found entity 15: ALU File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/ALU.v Line: 2
+    Info (12023): Found entity 16: multiplier File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/multiplier.v Line: 1
+    Info (12023): Found entity 17: Seven_Segment_Decoder File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Seven_Seg_Decoder.v Line: 1
+    Info (12023): Found entity 18: hazard_unit File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/Hazard_unit.v Line: 1
+    Info (12023): Found entity 19: MIPS File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 22
+    Info (12023): Found entity 20: M_MIPS_CPU File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 211
+Info (12127): Elaborating entity "MIPS" for the top level hierarchy
+Info (12128): Elaborating entity "pc_reg" for hierarchy "pc_reg:pc_register" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 91
+Info (12128): Elaborating entity "MEM_ASYNC" for hierarchy "MEM_ASYNC:instruction_memory" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 95
+Warning (10850): Verilog HDL warning at MEM_ASYNC.v(10): number of words (14) in memory file does not match the number of elements in the address range [0:255] File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v Line: 10
+Warning (10030): Net "RAM.data_a" at MEM_ASYNC.v(7) has no driver or initial value, using a default initial value '0' File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v Line: 7
+Warning (10030): Net "RAM.waddr_a" at MEM_ASYNC.v(7) has no driver or initial value, using a default initial value '0' File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v Line: 7
+Warning (10030): Net "RAM.we_a" at MEM_ASYNC.v(7) has no driver or initial value, using a default initial value '0' File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v Line: 7
+Info (12128): Elaborating entity "IF_ID_reg" for hierarchy "IF_ID_reg:if_id_register" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 101
+Info (12128): Elaborating entity "controller" for hierarchy "controller:main_controller" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 108
+Info (12128): Elaborating entity "regfile" for hierarchy "regfile:registers" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 117
+Info (12128): Elaborating entity "Seven_Segment_Decoder" for hierarchy "regfile:registers|Seven_Segment_Decoder:display_0" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/regfile.v Line: 101
+Info (12128): Elaborating entity "signext16" for hierarchy "signext16:sign_extend" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 121
+Info (12128): Elaborating entity "shiftleft2" for hierarchy "shiftleft2:branch_shift" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 125
+Info (12128): Elaborating entity "hazard_unit" for hierarchy "hazard_unit:hazards" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 147
+Info (12128): Elaborating entity "M_ID_EX_REG" for hierarchy "M_ID_EX_REG:id_ex_register" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 159
+Info (12128): Elaborating entity "alu_controller" for hierarchy "alu_controller:alu_decode" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 163
+Info (12128): Elaborating entity "mux2" for hierarchy "mux2:alu_operand_mux" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 172
+Info (12128): Elaborating entity "ALU" for hierarchy "ALU:execute_alu" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 176
+Info (12128): Elaborating entity "multiplier" for hierarchy "ALU:execute_alu|multiplier:mul1" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/ALU.v Line: 16
+Info (12128): Elaborating entity "mux2" for hierarchy "mux2:destination_mux" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 180
+Info (12128): Elaborating entity "Ex_mem_reg" for hierarchy "Ex_mem_reg:ex_mem_register" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 189
+Info (12128): Elaborating entity "MEM_SYNC" for hierarchy "MEM_SYNC:data_memory" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 194
+Warning (10850): Verilog HDL warning at MEM_SYNC.v(18): number of words (0) in memory file does not match the number of elements in the address range [0:255] File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_SYNC.v Line: 18
+Info (12128): Elaborating entity "mem_wb_reg" for hierarchy "mem_wb_reg:mem_wb_register" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MIPS.v Line: 202
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_MEM_ASYNC_cd28aa99.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Warning (276027): Inferred dual-clock RAM node "regfile:registers|rf_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Warning (276027): Inferred dual-clock RAM node "regfile:registers|rf_rtl_1" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276013): RAM logic "MEM_ASYNC:instruction_memory|RAM" is uninferred because MIF is not supported for the selected family File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/MEM_ASYNC.v Line: 7
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_MEM_ASYNC_cd28aa99.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Info (19000): Inferred 3 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "regfile:registers|rf_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK1
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "regfile:registers|rf_rtl_1" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK1
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "MEM_SYNC:data_memory|RAM_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to SINGLE_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 8
+        Info (286033): Parameter NUMWORDS_A set to 256
+        Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_PORT_A set to OLD_DATA
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif
+Info (278001): Inferred 1 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "ALU:execute_alu|multiplier:mul1|Mult0" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/multiplier.v Line: 3
+Info (12130): Elaborated megafunction instantiation "regfile:registers|altsyncram:rf_rtl_0"
+Info (12133): Instantiated megafunction "regfile:registers|altsyncram:rf_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "5"
+    Info (12134): Parameter "NUMWORDS_A" = "32"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "5"
+    Info (12134): Parameter "NUMWORDS_B" = "32"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK1"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INIT_FILE" = "db/MIPSpipeline.ram0_regfile_4c9f4da2.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_dgh1.tdf
+    Info (12023): Found entity 1: altsyncram_dgh1 File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/altsyncram_dgh1.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "MEM_SYNC:data_memory|altsyncram:RAM_rtl_0"
+Info (12133): Instantiated megafunction "MEM_SYNC:data_memory|altsyncram:RAM_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "SINGLE_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "8"
+    Info (12134): Parameter "NUMWORDS_A" = "256"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_PORT_A" = "OLD_DATA"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INIT_FILE" = "db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_41d1.tdf
+    Info (12023): Found entity 1: altsyncram_41d1 File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/altsyncram_41d1.tdf Line: 27
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif" contains "don't care" values -- overwriting them with 0s File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/MIPSpipeline.ram0_MEM_SYNC_74e2b6d6.hdl.mif" contains "don't care" values -- overwriting them with 0s File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Info (12130): Elaborated megafunction instantiation "ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/multiplier.v Line: 3
+Info (12133): Instantiated megafunction "ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0" with the following parameter: File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/MIPS_Pipeline/multiplier.v Line: 3
+    Info (12134): Parameter "LPM_WIDTHA" = "32"
+    Info (12134): Parameter "LPM_WIDTHB" = "32"
+    Info (12134): Parameter "LPM_WIDTHP" = "64"
+    Info (12134): Parameter "LPM_WIDTHR" = "64"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_tns.tdf
+    Info (12023): Found entity 1: mult_tns File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/mult_tns.tdf Line: 30
+Warning (14284): Synthesized away the following node(s):
+    Warning (14285): Synthesized away the following DSP element node(s):
+        Warning (14320): Synthesized away node "ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0|mult_tns:auto_generated|mac_mult7" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/mult_tns.tdf Line: 66
+        Warning (14320): Synthesized away node "ALU:execute_alu|multiplier:mul1|lpm_mult:Mult0|mult_tns:auto_generated|mac_out8" File: C:/Users/Sammihan/OneDrive/Desktop/Second brain/projects/MIPS/MIPS pipeline/db/mult_tns.tdf Line: 90
+Info (13014): Ignored 84 buffer(s)
+    Info (13019): Ignored 84 SOFT buffer(s)
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 24 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 1057 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 2 input pins
+    Info (21059): Implemented 50 output pins
+    Info (21061): Implemented 903 logic cells
+    Info (21064): Implemented 96 RAM segments
+    Info (21062): Implemented 6 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 17 warnings
+    Info: Peak virtual memory: 4816 megabytes
+    Info: Processing ended: Sat Nov 21 15:31:05 2026
+    Info: Elapsed time: 00:00:14
+    Info: Total CPU time (on all processors): 00:00:19
+
+

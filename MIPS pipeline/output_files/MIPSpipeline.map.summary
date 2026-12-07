@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Sat Nov 21 15:31:05 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : MIPSpipeline
+Top-level Entity Name : MIPS
+Family : MAX 10
+Total logic elements : 842
+    Total combinational functions : 800
+    Dedicated logic registers : 257
+Total registers : 257
+Total pins : 52
+Total virtual pins : 0
+Total memory bits : 10,240
+Embedded Multiplier 9-bit elements : 6
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0
