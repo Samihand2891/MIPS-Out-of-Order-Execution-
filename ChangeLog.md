@@ -17,3 +17,9 @@
 - The integration testbench has not been run because no Verilog simulator was found on PATH or in the installed Quartus Lite directory.
 
 - Quartus synthesis completed with 17 warnings; no fitter or timing run was performed, and the testbench was not simulated.
+
+## 2026-12-08
+
+- Added the repository README describing the single-cycle, multicycle, five-stage pipeline, and OoO work-in-progress stages.
+- Copied the five user-supplied architecture reference images into `docs/images/` and added source captions in the README.
+- Recorded that Quartus pipeline synthesis passed with warnings while behavioral simulation and OoO RTL/GDSII results remain pending.

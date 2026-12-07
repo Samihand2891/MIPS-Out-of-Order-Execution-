@@ -33,3 +33,8 @@
 
 - Quartus 18.1 Analysis & Elaboration and Analysis & Synthesis both completed with zero errors. Synthesis emitted warnings for the short/empty memory images and inferred dual-clock register-file behavior because the design writes on the negative edge and reads asynchronously.
 - No fitter, timing analysis, or behavioral simulation has been run. The register-file memory inference warning and memory initialization behavior need review before treating the FPGA implementation as ready.
+## 2026-12-08 README and reference assets
+
+- Organized the README in the requested single-cycle, multicycle, pipeline, OoO order and based instruction subsets on the project decoders.
+- Kept validation claims bounded: pipeline Quartus Analysis & Synthesis is recorded as passing with warnings; simulations for the architecture projects and OoO physical-design results remain pending.
+- Copied the supplied figures unchanged into `docs/images/`, gave each a descriptive filename, and added bibliographic attribution and source links so the figures are clearly identified as references rather than project-generated schematics.

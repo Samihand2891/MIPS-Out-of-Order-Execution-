@@ -28,3 +28,6 @@ The `MIPS` top connects the five pipeline stages and has a compatibility `M_MIPS
 - For an Execute operand, a matching non-load result in MEM wins; otherwise a matching WB result is selected. Store data follows the same forwarded B source.
 - For a branch comparison, matching non-load results from MEM can feed the comparator. A branch waits while a matching producer is in EX and while a matching load is in MEM.
 - A load-use match holds PC and IF/ID, then asserts `flushE` to insert a bubble. Once the load reaches WB, the consumer receives the WB value through EX forwarding.
+## README navigation
+
+The root `README.md` introduces the architecture progression in this order: single-cycle, multicycle, five-stage pipeline, then out-of-order work in progress. Each section describes the design organization and current verification state. Reference diagrams are stored in `docs/images/` and are embedded beside their matching architecture discussion with source credits.
