@@ -38,3 +38,9 @@
 - Organized the README in the requested single-cycle, multicycle, pipeline, OoO order and based instruction subsets on the project decoders.
 - Kept validation claims bounded: pipeline Quartus Analysis & Synthesis is recorded as passing with warnings; simulations for the architecture projects and OoO physical-design results remain pending.
 - Copied the supplied figures unchanged into `docs/images/`, gave each a descriptive filename, and added bibliographic attribution and source links so the figures are clearly identified as references rather than project-generated schematics.
+
+## 2026-12-09 OoO README update
+
+- Defined single-issue as at most one issued instruction per cycle and described out-of-order execution with in-order commit to distinguish execution scheduling from architectural retirement.
+- Used the supplied system diagram as the current design target, while stating clearly that the OoO RTL is not implemented or verified yet.
+- Copied the attached image unchanged into `docs/images/` and embedded it beside the OoO work-in-progress scope.

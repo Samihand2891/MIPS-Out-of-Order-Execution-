@@ -23,3 +23,8 @@
 - Added the repository README describing the single-cycle, multicycle, five-stage pipeline, and OoO work-in-progress stages.
 - Copied the five user-supplied architecture reference images into `docs/images/` and added source captions in the README.
 - Recorded that Quartus pipeline synthesis passed with warnings while behavioral simulation and OoO RTL/GDSII results remain pending.
+
+## 2026-12-09
+
+- Added a shortened single-issue OoO definition and described the current planned RAT, free list, PRF/ready table, reservation station/scheduler, ALU, result broadcast, ROB, and in-order retirement focus in the README.
+- Added the user-supplied OoO system block diagram to `docs/images/single-issue-ooo-current-focus.png` and labeled it as a target architecture, not verified RTL.

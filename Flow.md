@@ -31,3 +31,7 @@ The `MIPS` top connects the five pipeline stages and has a compatibility `M_MIPS
 ## README navigation
 
 The root `README.md` introduces the architecture progression in this order: single-cycle, multicycle, five-stage pipeline, then out-of-order work in progress. Each section describes the design organization and current verification state. Reference diagrams are stored in `docs/images/` and are embedded beside their matching architecture discussion with source credits.
+
+## Planned OoO flow
+
+Fetch/decode and dispatch allocate a ROB entry and rename destination registers through the RAT/free list. Source tags and readiness state enter the reservation station. The scheduler selects a ready instruction for the integer ALU. A completed value broadcasts to update the physical register file and wake dependents. The ROB retires completed instructions in program order to the architectural register file. The accompanying diagram is the current architecture target; it does not depict implemented RTL yet.

@@ -54,7 +54,7 @@ Quartus 18.1 Analysis & Synthesis completed with zero errors and 17 warnings. Th
 
 ### 4. Out-of-order MIPS — work in progress
 
-Out-of-order execution lets instructions begin execution when their operands and execution resources are ready, even if older instructions are waiting. The processor must still preserve the architectural program order when it commits results. Register renaming removes false dependencies, while a reorder buffer tracks instructions until they can retire safely.
+**In brief:** A single-issue OoO processor can issue at most one instruction per cycle, while allowing ready instructions to execute before older instructions that are waiting. Register renaming removes false WAR/WAW dependencies; reservation stations track true RAW dependencies and wait for operands. Completed results are broadcast to wake dependent instructions, while the reorder buffer commits architectural state in program order.
 
 The planned implementation will grow from the verified in-order pipeline in stages:
 
@@ -66,7 +66,15 @@ The planned implementation will grow from the verified in-order pipeline in stag
 6. Add out-of-order issue and execution, then branch recovery and a load/store queue.
 7. Verify correctness and measure performance before considering synthesis or physical implementation.
 
-The current OoO material is architectural background only. RTL, simulation results, synthesis reports, and any GDSII implementation will be added as those milestones are completed. GDSII is a future stretch goal, not a current result.
+#### Current implementation focus
+
+The first OoO milestone is a single integer issue path with register alias table (RAT) renaming, a free list, physical register file and ready table, reservation station and scheduler, integer ALU, result broadcast, and a reorder buffer that retires to the architectural register file in order. Branch recovery and a load/store queue are later milestones. This diagram is the current target architecture; it does not represent completed or verified RTL.
+
+![Current focus: planned single-issue out-of-order MIPS architecture](docs/images/single-issue-ooo-current-focus.png)
+
+*Current project focus diagram supplied by the project author. It illustrates the planned blocks and signal flow; it is not a verified RTL schematic.*
+
+No OoO RTL is included yet. Simulation results, synthesis reports, and any GDSII implementation will be added as those milestones are completed. GDSII is a future stretch goal, not a current result.
 
 ![General organization of an out-of-order processor](docs/images/ooo-general-reference.png)
 
