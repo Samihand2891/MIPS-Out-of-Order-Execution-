@@ -1,0 +1,96 @@
+$date
+	Fri Dec 11 21:00:44 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module alu_tb $end
+$var wire 32 ! result [31:0] $end
+$var reg 32 " a [31:0] $end
+$var reg 3 # alu_op [2:0] $end
+$var reg 32 $ b [31:0] $end
+$scope module dut $end
+$var wire 32 % a [31:0] $end
+$var wire 3 & alu_op [2:0] $end
+$var wire 32 ' b [31:0] $end
+$var reg 32 ( result [31:0] $end
+$upscope $end
+$scope task check $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b1010 (
+b11 '
+b10 &
+b111 %
+b11 $
+b10 #
+b111 "
+b1010 !
+$end
+#1000
+b11111111111111111111111111111100 !
+b11111111111111111111111111111100 (
+b110 #
+b110 &
+b111 $
+b111 '
+b11 "
+b11 %
+#2000
+b1010 !
+b1010 (
+b0 #
+b0 &
+b1111 $
+b1111 '
+b10101010 "
+b10101010 %
+#3000
+b10101111 !
+b10101111 (
+b1 #
+b1 &
+b10100000 "
+b10100000 %
+#4000
+b1 !
+b1 (
+b111 #
+b111 &
+b1 $
+b1 '
+b11111111111111111111111111111111 "
+b11111111111111111111111111111111 %
+#5000
+b0 !
+b0 (
+b11111111111111111111111111111111 $
+b11111111111111111111111111111111 '
+b1 "
+b1 %
+#6000
+b101 $
+b101 '
+b101 "
+b101 %
+#7000
+b10 #
+b10 &
+b1 $
+b1 '
+b11111111111111111111111111111111 "
+b11111111111111111111111111111111 %
+#8000
+b100 #
+b100 &
+b11 $
+b11 '
+b111 "
+b111 %
+#9000

@@ -1,0 +1,117 @@
+$date
+	Fri Dec 11 20:07:26 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module decoder_tb $end
+$var wire 1 ! writes_dst $end
+$var wire 1 " use_imm $end
+$var wire 1 # supported $end
+$var wire 1 $ src2_used $end
+$var wire 5 % src2_arch [4:0] $end
+$var wire 1 & src1_used $end
+$var wire 5 ' src1_arch [4:0] $end
+$var wire 32 ( imm_ext [31:0] $end
+$var wire 5 ) dst_arch [4:0] $end
+$var wire 3 * alu_op [2:0] $end
+$var reg 32 + instr [31:0] $end
+$scope module dut $end
+$var wire 32 , instr [31:0] $end
+$var wire 5 - shamt [4:0] $end
+$var wire 5 . rt [4:0] $end
+$var wire 5 / rs [4:0] $end
+$var wire 5 0 rd [4:0] $end
+$var wire 6 1 opcode [5:0] $end
+$var wire 16 2 imm16 [15:0] $end
+$var wire 6 3 funct [5:0] $end
+$var reg 3 4 alu_op [2:0] $end
+$var reg 5 5 dst_arch [4:0] $end
+$var reg 32 6 imm_ext [31:0] $end
+$var reg 5 7 src1_arch [4:0] $end
+$var reg 1 & src1_used $end
+$var reg 5 8 src2_arch [4:0] $end
+$var reg 1 $ src2_used $end
+$var reg 1 # supported $end
+$var reg 1 " use_imm $end
+$var reg 1 ! writes_dst $end
+$upscope $end
+$scope task check_rtype $end
+$upscope $end
+$scope task check_unsupported $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b10 8
+b101 7
+b0 6
+b110 5
+b10 4
+b100000 3
+b11000000100000 2
+b0 1
+b110 0
+b101 /
+b10 .
+b0 -
+b101000100011000000100000 ,
+b101000100011000000100000 +
+b10 *
+b110 )
+b0 (
+b101 '
+1&
+b10 %
+1$
+1#
+0"
+1!
+$end
+#1000
+b11111111111111111111111111111101 (
+b11111111111111111111111111111101 6
+1"
+1!
+b101 )
+b101 5
+0$
+1&
+b101 %
+b101 8
+1#
+b1000 1
+b101 .
+b11111 0
+b11111 -
+b111101 3
+b1111111111111101 2
+b100000101001011111111111111101 +
+b100000101001011111111111111101 ,
+#2000
+b0 (
+b0 6
+0"
+0!
+b0 )
+b0 5
+0&
+b0 %
+b0 8
+b0 '
+b0 7
+0#
+b111111 1
+b0 /
+b0 .
+b0 0
+b11 -
+b10000 3
+b11010000 2
+b11111100000000000000000011010000 +
+b11111100000000000000000011010000 ,
+#3000
