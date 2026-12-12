@@ -1,4 +1,3 @@
-`timescale 1ns/1ps
 
 module rob_tb;
     logic clk = 0, rst = 1;
@@ -9,6 +8,21 @@ module rob_tb;
     logic complete_valid = 0, retire_valid;
     logic [31:0] complete_result = 0, retire_result;
     rob dut (.*);
+    logic [31:0] r5_value, r6_value;
+
+arch_regfile arf (
+    .clk           (clk),
+    .rst           (rst),
+
+    .write_enable  (retire_valid && retire_writes_dst),
+    .write_address (retire_dst_arch),
+    .write_data    (retire_result),
+
+    .read_address1 (5'd5),
+    .read_address2 (5'd6),
+    .read_data1    (r5_value),
+    .read_data2    (r6_value)
+);
 
     task automatic tick;
         #1; clk = 1;
