@@ -1,0 +1,94 @@
+$date
+	Sat Dec 12 22:43:11 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module rat_tb $end
+$var wire 6 ! src2_tag [5:0] $end
+$var wire 6 " src1_tag [5:0] $end
+$var wire 6 # old_dst_tag [5:0] $end
+$var reg 6 $ captured_old_dst_tag [5:0] $end
+$var reg 6 % captured_src1_tag [5:0] $end
+$var reg 1 & clk $end
+$var reg 5 ' dst_arch [4:0] $end
+$var reg 6 ( new_dst_tag [5:0] $end
+$var reg 1 ) rename_valid $end
+$var reg 1 * rst $end
+$var reg 5 + src1_arch [4:0] $end
+$var reg 5 , src2_arch [4:0] $end
+$scope module dut $end
+$var wire 1 & clk $end
+$var wire 5 - dst_arch [4:0] $end
+$var wire 6 . new_dst_tag [5:0] $end
+$var wire 1 ) rename_valid $end
+$var wire 1 * rst $end
+$var wire 5 / src1_arch [4:0] $end
+$var wire 5 0 src2_arch [4:0] $end
+$var wire 6 1 src2_tag [5:0] $end
+$var wire 6 2 src1_tag [5:0] $end
+$var wire 6 3 old_dst_tag [5:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 4 i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 4
+b0 3
+b0 2
+b0 1
+b0 0
+b0 /
+b0 .
+b0 -
+b0 ,
+b0 +
+1*
+0)
+b0 (
+b0 '
+0&
+bx %
+bx $
+b0 #
+b0 "
+b0 !
+$end
+#5000
+b100000 4
+1&
+#10000
+b101 #
+b101 3
+b101 "
+b101 2
+1)
+b100000 (
+b100000 .
+b101 '
+b101 -
+b101 +
+b101 /
+0*
+0&
+#15000
+b100000 "
+b100000 2
+b100000 #
+b100000 3
+b101 $
+b101 %
+1&
+#16000
+b100000 !
+b100000 1
+b101 ,
+b101 0
+0)
+#17000
