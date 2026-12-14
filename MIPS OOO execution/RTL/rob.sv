@@ -4,6 +4,8 @@ module rob (
     input  logic        alloc_valid,
     input  logic [4:0]  alloc_dst_arch,
     input  logic        alloc_writes_dst,
+    input  logic [5:0]  alloc_old_dst_tag,
+    input  logic [5:0]  alloc_new_dst_tag,
     output logic        alloc_ready,
     output logic [2:0]  alloc_idx,
 
@@ -14,7 +16,9 @@ module rob (
     output logic        retire_valid,
     output logic [4:0]  retire_dst_arch,
     output logic        retire_writes_dst,
-    output logic [31:0] retire_result
+    output logic [31:0] retire_result,
+    output logic [5:0]  retire_old_dst_tag,
+    output logic [5:0]  retire_new_dst_tag
 );
 
 logic [3:0] count ;
@@ -25,8 +29,9 @@ logic [7:0] valid;
 logic [7:0] complete;
 logic [4:0] dst_arch[0:7];
 logic  writes_dst[0:7];
-logic alloc_fire , complete_fire;
-
+logic [5:0] old_dst_tag [0:7];
+logic [5:0] new_dst_tag [0:7];
+logic alloc_fire, complete_fire;
 
 
 assign alloc_ready  = !rst && (count < 4'd8);
@@ -38,6 +43,8 @@ assign complete_fire = complete_valid && valid[complete_idx] && !complete[comple
 assign retire_dst_arch = dst_arch[head];
 assign retire_writes_dst = writes_dst[head];
 assign retire_result = result[head];
+assign retire_old_dst_tag = old_dst_tag[head];
+assign retire_new_dst_tag = new_dst_tag[head];
 
 
 
@@ -55,6 +62,8 @@ always @(posedge clk ) begin
             complete[tail] <=1'b0;
             dst_arch[tail] <= alloc_dst_arch;
             writes_dst[tail] <= alloc_writes_dst;
+            old_dst_tag[tail] <= alloc_old_dst_tag;
+            new_dst_tag[tail] <= alloc_new_dst_tag;
             tail <= tail + 3'd1;
         end
 
