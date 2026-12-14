@@ -1,4 +1,4 @@
-module rob (
+module rob(
     input  logic        clk, rst,
 
     input  logic        alloc_valid,
