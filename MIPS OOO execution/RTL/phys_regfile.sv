@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module phys_regfile (
+module phys_regfile(
     input  logic        clk, rst,
 
     input  logic        alloc_valid,
