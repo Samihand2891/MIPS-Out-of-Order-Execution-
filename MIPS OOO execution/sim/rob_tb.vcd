@@ -1,5 +1,5 @@
 $date
-	Sat Dec 12 20:32:18 2026
+	Tue Dec 15 19:31:01 2026
 $end
 $version
 	Icarus Verilog
@@ -11,58 +11,69 @@ $scope module rob_tb $end
 $var wire 1 ! retire_writes_dst $end
 $var wire 1 " retire_valid $end
 $var wire 32 # retire_result [31:0] $end
-$var wire 5 $ retire_dst_arch [4:0] $end
-$var wire 32 % r6_value [31:0] $end
-$var wire 32 & r5_value [31:0] $end
-$var wire 1 ' alloc_ready $end
-$var wire 3 ( alloc_idx [2:0] $end
-$var reg 5 ) alloc_dst_arch [4:0] $end
-$var reg 1 * alloc_valid $end
-$var reg 1 + alloc_writes_dst $end
-$var reg 1 , clk $end
-$var reg 3 - complete_idx [2:0] $end
-$var reg 32 . complete_result [31:0] $end
-$var reg 1 / complete_valid $end
-$var reg 1 0 rst $end
+$var wire 6 $ retire_old_dst_tag [5:0] $end
+$var wire 6 % retire_new_dst_tag [5:0] $end
+$var wire 5 & retire_dst_arch [4:0] $end
+$var wire 32 ' r6_value [31:0] $end
+$var wire 32 ( r5_value [31:0] $end
+$var wire 1 ) alloc_ready $end
+$var wire 3 * alloc_idx [2:0] $end
+$var reg 5 + alloc_dst_arch [4:0] $end
+$var reg 6 , alloc_new_dst_tag [5:0] $end
+$var reg 6 - alloc_old_dst_tag [5:0] $end
+$var reg 1 . alloc_valid $end
+$var reg 1 / alloc_writes_dst $end
+$var reg 1 0 clk $end
+$var reg 3 1 complete_idx [2:0] $end
+$var reg 32 2 complete_result [31:0] $end
+$var reg 1 3 complete_valid $end
+$var reg 1 4 rst $end
 $scope module arf $end
-$var wire 1 , clk $end
-$var wire 5 1 read_address1 [4:0] $end
-$var wire 5 2 read_address2 [4:0] $end
-$var wire 1 0 rst $end
-$var wire 1 3 write_enable $end
-$var wire 32 4 write_data [31:0] $end
-$var wire 5 5 write_address [4:0] $end
-$var wire 32 6 read_data2 [31:0] $end
-$var wire 32 7 read_data1 [31:0] $end
-$scope begin $ivl_for_loop0 $end
-$var integer 32 8 i [31:0] $end
+$var wire 1 0 clk $end
+$var wire 5 5 read_address1 [4:0] $end
+$var wire 5 6 read_address2 [4:0] $end
+$var wire 1 4 rst $end
+$var wire 1 7 write_enable $end
+$var wire 32 8 write_data [31:0] $end
+$var wire 5 9 write_address [4:0] $end
+$var wire 32 : read_data2 [31:0] $end
+$var wire 32 ; read_data1 [31:0] $end
+$scope begin $ivl_for_loop2 $end
+$var integer 32 < i [31:0] $end
 $upscope $end
 $upscope $end
 $scope module dut $end
-$var wire 5 9 alloc_dst_arch [4:0] $end
-$var wire 1 : alloc_fire $end
-$var wire 3 ; alloc_idx [2:0] $end
-$var wire 1 ' alloc_ready $end
-$var wire 1 * alloc_valid $end
-$var wire 1 + alloc_writes_dst $end
-$var wire 1 , clk $end
-$var wire 1 < complete_fire $end
-$var wire 3 = complete_idx [2:0] $end
-$var wire 32 > complete_result [31:0] $end
-$var wire 1 / complete_valid $end
-$var wire 5 ? retire_dst_arch [4:0] $end
-$var wire 32 @ retire_result [31:0] $end
+$var wire 5 = alloc_dst_arch [4:0] $end
+$var wire 1 > alloc_fire $end
+$var wire 3 ? alloc_idx [2:0] $end
+$var wire 6 @ alloc_new_dst_tag [5:0] $end
+$var wire 6 A alloc_old_dst_tag [5:0] $end
+$var wire 1 ) alloc_ready $end
+$var wire 1 . alloc_valid $end
+$var wire 1 / alloc_writes_dst $end
+$var wire 1 0 clk $end
+$var wire 1 B complete_fire $end
+$var wire 3 C complete_idx [2:0] $end
+$var wire 32 D complete_result [31:0] $end
+$var wire 1 3 complete_valid $end
+$var wire 5 E retire_dst_arch [4:0] $end
+$var wire 6 F retire_new_dst_tag [5:0] $end
+$var wire 6 G retire_old_dst_tag [5:0] $end
+$var wire 32 H retire_result [31:0] $end
 $var wire 1 " retire_valid $end
 $var wire 1 ! retire_writes_dst $end
-$var wire 1 0 rst $end
-$var reg 8 A complete [7:0] $end
-$var reg 4 B count [3:0] $end
-$var reg 3 C head [2:0] $end
-$var reg 3 D tail [2:0] $end
-$var reg 8 E valid [7:0] $end
+$var wire 1 4 rst $end
+$var reg 8 I complete [7:0] $end
+$var reg 4 J count [3:0] $end
+$var reg 3 K head [2:0] $end
+$var reg 3 L tail [2:0] $end
+$var reg 8 M valid [7:0] $end
+$upscope $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 N i [31:0] $end
 $upscope $end
 $scope begin $ivl_for_loop1 $end
-$var integer 32 F i [31:0] $end
+$var integer 32 O i [31:0] $end
 $upscope $end
 $scope task allocate $end
 $upscope $end
@@ -76,38 +87,47 @@ $upscope $end
 $enddefinitions $end
 #0
 $dumpvars
-b0 F
+b0 O
+b0 N
+bx M
+b0 L
+b0 K
+bx J
+bx I
+bx H
+bx G
+bx F
 bx E
 b0 D
 b0 C
-bx B
-bx A
-bx @
-bx ?
-b0 >
+0B
+b0 A
+b0 @
+b0 ?
+0>
 b0 =
-0<
-b0 ;
-0:
-b0 9
-b0 8
-bx 7
-bx 6
-bx 5
-bx 4
+b0 <
+bx ;
+bx :
+bx 9
+bx 8
+07
+b110 6
+b101 5
+14
 03
-b110 2
-b101 1
-10
-0/
-b0 .
+b0 2
+b0 1
+00
+1/
+0.
 b0 -
-0,
-1+
-0*
-b0 )
-b0 (
-0'
+b0 ,
+b0 +
+b0 *
+0)
+bx (
+bx '
 bx &
 bx %
 bx $
@@ -116,381 +136,841 @@ bx #
 x!
 $end
 #1
-b0 %
-b0 6
-b0 &
-b0 7
-b0 A
-b0 E
-b0 B
-b100000 8
-1,
-#2
-0,
-#3
-1:
-1'
-1*
-b101 )
-b101 9
-00
-#5
-b1 B
-b1 (
-b1 ;
-b1 D
-1!
-b101 $
-b101 5
-b101 ?
-b1 E
-1,
-#6
-0,
-#7
-b110 )
-b110 9
-1*
-#9
-b10 B
-b10 (
-b10 ;
-b10 D
-b11 E
-1,
-#10
-0,
-#11
-1<
-0:
-b10110 .
-b10110 >
-b1 -
-b1 =
-1/
-0*
-#12
-0<
-b10 A
-1,
-#13
-0,
-#14
-1<
-b1011 .
-b1011 >
-b0 -
-b0 =
-1/
-#15
-13
-1"
-0<
-b1011 #
-b1011 4
-b1011 @
-b11 A
-1,
-#16
-0,
-#17
-1:
-1*
-b111 )
-b111 9
-0/
-#19
-b1011 &
-b1011 7
-b110 $
-b110 5
-b110 ?
-b10110 #
-b10110 4
-b10110 @
-b1 C
-b10 A
-b11 (
-b11 ;
-b11 D
-b110 E
-1,
-#20
-0,
-#21
-0:
-0*
-#22
-03
-b10110 %
-b10110 6
-0"
-b1 B
-b111 $
-b111 5
-b111 ?
-bx #
-bx 4
-bx @
-b10 C
-b0 A
-b100 E
-1,
-#23
-0,
-#24
-0'
-10
-#25
-b0 %
-b0 6
-b0 &
-b0 7
-b0 E
-b0 B
+b0 '
+b0 :
 b0 (
 b0 ;
-b0 D
-b101 $
-b101 5
-b101 ?
-b1011 #
-b1011 4
-b1011 @
-b0 C
-b100000 8
-1,
-#26
-0,
-#27
-1:
-1'
-1*
-b1 )
-b1 9
+b0 I
+b0 M
+b0 J
+b100000 <
+10
+#2
 00
-#29
-b1 B
-b1 (
-b1 ;
-b1 D
-b1 $
-b1 5
+#3
+1>
+1)
+1.
+b100000 ,
+b100000 @
+b101 -
+b101 A
+b101 +
+b101 =
+04
+#5
+b1 J
+b1 *
 b1 ?
-b1 E
-1,
-#30
-0,
-#31
-b1 F
-1*
-#33
-b10 B
-b10 (
-b10 ;
-b10 D
-b11 E
-1,
-#34
-0,
-#35
-b10 F
-1*
-#37
-b11 B
-b11 (
-b11 ;
-b11 D
+b1 L
+b100000 %
+b100000 F
+b101 $
+b101 G
+1!
+b101 &
+b101 9
+b101 E
+b1 M
+10
+#6
+00
+#7
+b100001 ,
+b100001 @
+b110 -
+b110 A
+b110 +
+b110 =
+1.
+#9
+b10 J
+b10 *
+b10 ?
+b10 L
+b11 M
+10
+#10
+00
+#11
+1B
+0>
+b10110 2
+b10110 D
+b1 1
+b1 C
+13
+0.
+#12
+0B
+b10 I
+10
+#13
+00
+#14
+1B
+b1011 2
+b1011 D
+b0 1
+b0 C
+13
+#15
+17
+1"
+0B
+b1011 #
+b1011 8
+b1011 H
+b11 I
+10
+#16
+00
+#17
+1>
+1.
+b100010 ,
+b100010 @
+b111 -
+b111 A
+b111 +
+b111 =
+03
+#19
+b1011 (
+b1011 ;
+b110 &
+b110 9
+b110 E
+b10110 #
+b10110 8
+b10110 H
+b110 $
+b110 G
+b100001 %
+b100001 F
+b1 K
+b10 I
+b11 *
+b11 ?
+b11 L
+b110 M
+10
+#20
+00
+#21
+0>
+0.
+#22
+07
+b10110 '
+b10110 :
+0"
+b1 J
+b111 &
+b111 9
 b111 E
-1,
+bx #
+bx 8
+bx H
+b111 $
+b111 G
+b100010 %
+b100010 F
+b10 K
+b0 I
+b100 M
+10
+#23
+00
+#24
+0)
+14
+#25
+b0 '
+b0 :
+b0 (
+b0 ;
+b0 M
+b0 J
+b0 *
+b0 ?
+b0 L
+b101 &
+b101 9
+b101 E
+b1011 #
+b1011 8
+b1011 H
+b101 $
+b101 G
+b100000 %
+b100000 F
+b0 K
+b100000 <
+10
+#26
+00
+#27
+1>
+1)
+1.
+b100000 ,
+b100000 @
+b1 -
+b1 A
+b1 +
+b1 =
+04
+#29
+b1 J
+b1 *
+b1 ?
+b1 L
+b1 $
+b1 G
+b1 &
+b1 9
+b1 E
+b1 M
+10
+#30
+00
+#31
+b100001 ,
+b100001 @
+b10 -
+b10 A
+b10 +
+b10 =
+b1 N
+1.
+#33
+b10 J
+b10 *
+b10 ?
+b10 L
+b11 M
+10
+#34
+00
+#35
+b100010 ,
+b100010 @
+b11 -
+b11 A
+b11 +
+b11 =
+b10 N
+1.
+#37
+b11 J
+b11 *
+b11 ?
+b11 L
+b111 M
+10
 #38
-0,
+00
 #39
-b11 F
-1*
+b100011 ,
+b100011 @
+b100 -
+b100 A
+b100 +
+b100 =
+b11 N
+1.
 #41
-b100 B
+b100 J
+b100 *
+b100 ?
+b100 L
+b1111 M
+10
+#42
+00
+#43
+b100100 ,
+b100100 @
+b101 -
+b101 A
+b101 +
+b101 =
+b100 N
+1.
+#45
+b101 J
+b101 *
+b101 ?
+b101 L
+b11111 M
+10
+#46
+00
+#47
+b100101 ,
+b100101 @
+b110 -
+b110 A
+b110 +
+b110 =
+b101 N
+1.
+#49
+b110 J
+b110 *
+b110 ?
+b110 L
+b111111 M
+10
+#50
+00
+#51
+b100110 ,
+b100110 @
+b111 -
+b111 A
+b111 +
+b111 =
+b110 N
+1.
+#53
+b111 J
+b111 *
+b111 ?
+b111 L
+b1111111 M
+10
+#54
+00
+#55
+b100111 ,
+b100111 @
+b1000 -
+b1000 A
+b1000 +
+b1000 =
+b111 N
+1.
+#57
+0>
+0)
+b1000 J
+b0 *
+b0 ?
+b0 L
+b11111111 M
+10
+#58
+00
+#59
+1B
+b100001 2
+b100001 D
+13
+b1000 N
+0.
+#60
+17
+1"
+0B
+b100001 #
+b100001 8
+b100001 H
+b1 I
+10
+#61
+00
+#62
+03
+#63
+07
+1)
+0"
+b111 J
+b10 &
+b10 9
+b10 E
+b10110 #
+b10110 8
+b10110 H
+b10 $
+b10 G
+b100001 %
+b100001 F
+b1 K
+b0 I
+b11111110 M
+10
+#64
+00
+#65
+1>
+1.
+b1 ,
+b1 @
+b1001 -
+b1001 A
+b1001 +
+b1001 =
+#67
+0>
+0)
+b1000 J
+b1 *
+b1 ?
+b1 L
+b11111111 M
+10
+#68
+00
+#69
+1B
+b1100011 2
+b1100011 D
+13
+0.
+#70
+0B
+b1 I
+10
+#71
+00
+#72
+1B
+b1 2
+b1 D
+b1 1
+b1 C
+b1 O
+13
+#73
+17
+1"
+0B
+b1 #
+b1 8
+b1 H
+b11 I
+10
+#74
+00
+#75
+03
+#76
+07
+1)
+0"
+b111 J
+b11 &
+b11 9
+b11 E
+bx #
+bx 8
+bx H
+b11 $
+b11 G
+b100010 %
+b100010 F
+b10 K
+b1 I
+b11111101 M
+10
+#77
+00
+#78
+1B
+b10 2
+b10 D
+b10 1
+b10 C
+13
+b10 O
+#79
+17
+1"
+0B
+b10 #
+b10 8
+b10 H
+b101 I
+10
+#80
+00
+#81
+03
+#82
+07
+0"
+b110 J
+b100 &
+b100 9
+b100 E
+bx #
+bx 8
+bx H
+b100 $
+b100 G
+b100011 %
+b100011 F
+b11 K
+b1 I
+b11111001 M
+10
+#83
+00
+#84
+1B
+b11 2
+b11 D
+b11 1
+b11 C
+13
+b11 O
+#85
+17
+1"
+0B
+b11 #
+b11 8
+b11 H
+b1001 I
+10
+#86
+00
+#87
+03
+#88
+07
+0"
+b101 J
+b101 &
+b101 9
+b101 E
+bx #
+bx 8
+bx H
+b101 $
+b101 G
+b100100 %
+b100100 F
+b100 K
+b1 I
+b11110001 M
+10
+#89
+00
+#90
+1B
+b100 2
+b100 D
+b100 1
+b100 C
+13
+b100 O
+#91
+17
+1"
+0B
+b100 #
+b100 8
+b100 H
+b10001 I
+10
+#92
+00
+#93
+03
+#94
+07
 b100 (
 b100 ;
-b100 D
-b1111 E
-1,
-#42
-0,
-#43
-b100 F
-1*
-#45
-b101 B
-b101 (
-b101 ;
-b101 D
-b11111 E
-1,
-#46
-0,
-#47
-b101 F
-1*
-#49
-b110 B
-b110 (
-b110 ;
-b110 D
-b111111 E
-1,
-#50
-0,
-#51
-b110 F
-1*
-#53
-b111 B
-b111 (
-b111 ;
-b111 D
-b1111111 E
-1,
-#54
-0,
-#55
-b111 F
-1*
-#57
-0:
-0'
-b1000 B
-b0 (
-b0 ;
-b0 D
-b11111111 E
-1,
-#58
-0,
-#59
-1<
-b100001 .
-b100001 >
-1/
-b1000 F
-0*
-#60
-13
-1"
-0<
-b100001 #
-b100001 4
-b100001 @
-b1 A
-1,
-#61
-0,
-#62
-0/
-#63
-03
-1'
 0"
-b111 B
-b10110 #
-b10110 4
-b10110 @
-b1 C
-b0 A
-b11111110 E
-1,
-#64
-0,
-#65
-1:
-1*
-b10 )
-b10 9
-#67
-0:
-0'
-b1000 B
-b1 (
-b1 ;
-b1 D
-b11111111 E
-1,
-#68
-0,
-#69
+b100 J
+b110 &
+b110 9
+b110 E
+bx #
+bx 8
+bx H
+b110 $
+b110 G
+b100101 %
+b100101 F
+b101 K
+b1 I
+b11100001 M
 10
-0*
-#70
-b0 E
-b0 B
+#95
+00
+#96
+1B
+b101 2
+b101 D
+b101 1
+b101 C
+13
+b101 O
+#97
+17
+1"
+0B
+b101 #
+b101 8
+b101 H
+b100001 I
+10
+#98
+00
+#99
+03
+#100
+07
+b101 '
+b101 :
+0"
+b11 J
+b111 &
+b111 9
+b111 E
+bx #
+bx 8
+bx H
+b111 $
+b111 G
+b100110 %
+b100110 F
+b110 K
+b1 I
+b11000001 M
+10
+#101
+00
+#102
+1B
+b110 2
+b110 D
+b110 1
+b110 C
+13
+b110 O
+#103
+17
+1"
+0B
+b110 #
+b110 8
+b110 H
+b1000001 I
+10
+#104
+00
+#105
+03
+#106
+07
+0"
+b10 J
+b1000 &
+b1000 9
+b1000 E
+bx #
+bx 8
+bx H
+b1000 $
+b1000 G
+b100111 %
+b100111 F
+b111 K
+b1 I
+b10000001 M
+10
+#107
+00
+#108
+1B
+b111 2
+b111 D
+b111 1
+b111 C
+13
+b111 O
+#109
+17
+1"
+0B
+b111 #
+b111 8
+b111 H
+b10000001 I
+10
+#110
+00
+#111
+03
+#112
+b1 J
+b1001 &
+b1001 9
+b1001 E
+b1100011 #
+b1100011 8
+b1100011 H
+b1001 $
+b1001 G
+b1 %
+b1 F
+b0 K
+b1 I
+b1 M
+10
+#113
+00
+#114
+b1000 O
+#115
+07
+0"
+b0 J
+b10 &
+b10 9
+b10 E
+b1 #
+b1 8
+b1 H
+b10 $
+b10 G
+b100001 %
+b100001 F
+b1 K
+b0 I
+b0 M
+10
+#116
+00
+#117
+1>
+1.
+b100000 ,
+b100000 @
+b101 -
+b101 A
+b101 +
+b101 =
+#119
+b1 J
+b10 *
+b10 ?
+b10 L
+b100000 %
+b100000 F
+b101 $
+b101 G
+b101 &
+b101 9
+b101 E
+b10 M
+10
+#120
+00
+#121
+0)
+0>
+14
+0.
+#122
+b0 '
+b0 :
 b0 (
 b0 ;
-b0 D
-b10 $
-b10 5
-b10 ?
-b100001 #
-b100001 4
-b100001 @
-b0 C
-b100000 8
-1,
-#71
-0,
-#72
-1:
-1'
-1*
-b0 )
-b0 9
-0+
-00
-#74
-b1 B
-b1 (
-b1 ;
-b1 D
-0!
-b0 $
-b0 5
+b0 M
+b0 J
+b0 *
 b0 ?
-b1 E
-1,
-#75
-0,
-#76
-1<
-0:
-b101100 .
-b101100 >
-1/
-0*
-#77
-1"
-0<
-b101100 #
-b101100 4
-b101100 @
-b1 A
-1,
-#78
-0,
-#79
-0/
-#80
-0"
-b0 B
-b1 $
-b1 5
-b1 ?
-1!
-b10110 #
-b10110 4
-b10110 @
-b1 C
+b0 L
+b1001 &
+b1001 9
+b1001 E
+b1100011 #
+b1100011 8
+b1100011 H
+b1001 $
+b1001 G
+b1 %
+b1 F
+b0 K
+b100000 <
+10
+#123
+00
+#124
+1>
+1)
+1.
+b0 ,
+b0 @
+b0 -
 b0 A
+b0 +
+b0 =
+0/
+04
+#126
+b1 J
+b1 *
+b1 ?
+b1 L
+b0 %
+b0 F
+b0 $
+b0 G
+0!
+b0 &
+b0 9
 b0 E
-1,
-#81
-0,
-#82
+b1 M
+10
+#127
+00
+#128
+1B
+0>
+b101100 2
+b101100 D
+b0 1
+b0 C
+13
+0.
+#129
+1"
+0B
+b101100 #
+b101100 8
+b101100 H
+b1 I
+10
+#130
+00
+#131
+03
+#132
+0"
+b0 J
+b101 &
+b101 9
+b101 E
+1!
+b1 #
+b1 8
+b1 H
+b101 $
+b101 G
+b100000 %
+b100000 F
+b1 K
+b0 I
+b0 M
+10
+#133
+00
+#134

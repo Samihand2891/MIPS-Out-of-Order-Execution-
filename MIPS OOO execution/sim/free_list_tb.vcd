@@ -1,5 +1,5 @@
 $date
-	Sun Dec 13 16:11:23 2026
+	Tue Dec 15 19:31:01 2026
 $end
 $version
 	Icarus Verilog
@@ -24,11 +24,11 @@ $var wire 1 ' rst $end
 $var reg 1 " alloc_ready $end
 $var reg 6 ) alloc_tag [5:0] $end
 $var reg 40 * freebitmap [39:0] $end
-$scope begin $ivl_for_loop0 $end
+$scope begin $ivl_for_loop1 $end
 $var integer 32 + i [31:0] $end
 $upscope $end
 $upscope $end
-$scope begin $ivl_for_loop1 $end
+$scope begin $ivl_for_loop0 $end
 $var integer 32 , i [31:0] $end
 $upscope $end
 $scope task expect_empty $end

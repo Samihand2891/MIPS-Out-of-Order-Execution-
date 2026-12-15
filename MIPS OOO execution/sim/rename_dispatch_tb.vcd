@@ -1,5 +1,5 @@
 $date
-	Mon Dec 14 19:54:09 2026
+	Tue Dec 15 19:31:01 2026
 $end
 $version
 	Icarus Verilog
@@ -42,7 +42,7 @@ $var wire 6 : free_tag [5:0] $end
 $var reg 1 1 alloc_ready $end
 $var reg 6 ; alloc_tag [5:0] $end
 $var reg 40 < freebitmap [39:0] $end
-$scope begin $ivl_for_loop2 $end
+$scope begin $ivl_for_loop0 $end
 $var integer 32 = i [31:0] $end
 $upscope $end
 $upscope $end
@@ -63,7 +63,7 @@ $var wire 1 . read_ready1 $end
 $var wire 32 F read_data2 [31:0] $end
 $var wire 32 G read_data1 [31:0] $end
 $var reg 39 H ready [39:1] $end
-$scope begin $ivl_for_loop1 $end
+$scope begin $ivl_for_loop2 $end
 $var integer 32 I i [31:0] $end
 $upscope $end
 $upscope $end
@@ -78,7 +78,7 @@ $var wire 5 M src2_arch [4:0] $end
 $var wire 6 N src2_tag [5:0] $end
 $var wire 6 O src1_tag [5:0] $end
 $var wire 6 P old_dst_tag [5:0] $end
-$scope begin $ivl_for_loop0 $end
+$scope begin $ivl_for_loop1 $end
 $var integer 32 Q i [31:0] $end
 $upscope $end
 $upscope $end
@@ -183,7 +183,7 @@ bx $
 0"
 0!
 $end
-#5000
+#5000000000000
 1.
 b0 /
 b0 G
@@ -208,7 +208,7 @@ b0 `
 b101000 I
 b100000 Q
 12
-#10000
+#10000000000000
 b100000 0
 b100000 ;
 b100000 >
@@ -219,12 +219,12 @@ b101000 =
 1%
 05
 02
-#11000
+#11000000000000
 1"
 1S
 1!
 14
-#16000
+#16000000000000
 0.
 b101000 =
 b100001 0
@@ -260,7 +260,7 @@ b101 [
 b1 c
 b1111111000000000000000000000000000000000 <
 12
-#21000
+#21000000000000
 0"
 0S
 1X
@@ -268,7 +268,7 @@ b1111111000000000000000000000000000000000 <
 13
 04
 02
-#26000
+#26000000000000
 1#
 1.
 b1 /
@@ -280,10 +280,10 @@ b1 )
 b1 ^
 b1 _
 12
-#31000
+#31000000000000
 03
 02
-#36000
+#36000000000000
 0#
 0(
 b101000 =
@@ -309,5 +309,5 @@ b0 _
 b0 c
 b1111111000000000000000000000000000100000 <
 12
-#41000
+#41000000000000
 02
